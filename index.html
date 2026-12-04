@@ -58,14 +58,13 @@ html.touch #panel.ctl #setup,html.touch #panel.ctl #panelText{display:none}
 <form id="tune" hidden class="absolute bottom-24 right-6 max-h-[calc(100%-8rem)] w-80 max-w-[calc(100%-48px)] cursor-auto overflow-y-auto rounded-md border border-sky/20 bg-deep/90 p-5 backdrop-blur-sm sm:bottom-28 sm:right-10">
 <h2 class="font-display text-sm uppercase tracking-wider">Flight tuning</h2>
 <div id="sliders" class="mt-5 grid gap-4"></div>
+<label for="t-plane" class="mt-4 grid gap-2 text-sm"><span class="flex justify-between"><span>Plane scale</span><output id="o-plane" class="tabular-nums text-sky"></output></span><input id="t-plane" type="range" min="0.5" max="1.5" step="0.05" class="w-full accent-gold"></label>
+<div id="motion" class="mt-4 grid grid-cols-[1fr_4rem_4rem] items-center gap-2 text-sm"><span></span><span class="text-right text-xs text-charcoal">Top</span><span class="text-right text-xs text-charcoal">Bottom</span></div>
 <label for="t-spread" class="mt-4 grid gap-2 text-sm"><span class="flex justify-between"><span>Blast divergence</span><output id="o-spread" class="tabular-nums text-sky"></output></span><input id="t-spread" type="range" min="0" max="10" step="1" class="w-full accent-gold"></label>
 <p class="mt-5 flex justify-between text-sm"><span>Current speed</span><output id="o-now" class="tabular-nums text-sky">100%</output></p>
 <label for="t-god" class="mt-5 flex items-center justify-between text-sm"><span>Indestructible</span><input id="t-god" type="checkbox" class="h-4 w-4 accent-gold"></label>
 <h3 class="mt-6 font-display text-xs uppercase tracking-wider">Power-up ratio</h3>
 <div id="density" class="mt-3 grid gap-3"></div>
-<details class="mt-6"><summary class="cursor-pointer font-display text-xs uppercase tracking-wider">Plane motion</summary>
-<label for="t-plane" class="mt-3 grid gap-2 text-sm"><span class="flex justify-between"><span>Plane scale</span><output id="o-plane" class="tabular-nums text-sky"></output></span><input id="t-plane" type="range" min="0.5" max="1.5" step="0.05" class="w-full accent-gold"></label>
-<div id="motion" class="mt-3 grid grid-cols-[1fr_4rem_4rem] items-center gap-2 text-sm"><span></span><span class="text-right text-xs text-charcoal">Top</span><span class="text-right text-xs text-charcoal">Bottom</span></div></details>
 <div class="mt-5 flex items-center justify-between gap-4">
 <button id="tuneReset" type="button" class="rounded-md border border-sky/30 px-3 py-2 text-xs font-medium text-sky transition-colors hover:border-white hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Reset defaults</button><button id="tuneSave" type="button" class="rounded-md border border-sky/30 px-3 py-2 text-xs font-medium text-sky transition-colors hover:border-white hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Set as default</button>
 <p class="text-xs text-charcoal">Press T to toggle</p>
@@ -91,7 +90,7 @@ const LEVEL_TIME=30,DEF={plane:1,bars:1,course:1,speed:1,accel:1,inertia:1,vspee
 const DSPEC=[['dBlast','Blast'],['dShield','Shield'],['dSlow','Slow-mo'],['dBrake','Decel'],['dMagnet','Magnet'],['dSpace','Space'],['dRewind','Rewind'],['dAgility','Agility'],['dHealth','Hearts']];
 const MSPEC=[['rot','Plane rotation (°)']];
 const caveK=()=>clamp(cfg.cwidth,.5,1.6);
-const SPEC=[['cwidth','Cave width'],['speed','Speed'],['accel','Acceleration'],['vspeed','Vertical speed'],['vinertia','Vertical inertia'],['agility','Agility'],['pitch','Mouse nose tilt'],['mstr','Magnet strength']];
+const SPEC=[['cwidth','Cave width'],['speed','Speed'],['accel','Acceleration'],['vspeed','Vertical speed'],['vinertia','Vertical inertia'],['pitch','Mouse nose tilt'],['mstr','Magnet strength'],['agility','Plane agility']];
 let cfg={...DEF};try{Object.assign(cfg,JSON.parse(localStorage.getItem('pp-tune2')||'{}'))}catch(e){}
 ['bars','course','inertia'].forEach(k=>cfg[k]=DEF[k]);
 const RK=[...SPEC,...DSPEC].map(s=>s[0]),MID=k=>DSPEC.some(s=>s[0]===k)?3:1;let BASE={},SAVED={};try{BASE=JSON.parse(localStorage.getItem('pp-base')||'{}');SAVED=JSON.parse(localStorage.getItem('pp-saved')||'{}')}catch(e){}
